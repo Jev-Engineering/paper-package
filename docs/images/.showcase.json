@@ -1,0 +1,76 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "fingerprint": "c38f571226b2e1ff1c82520fb86186ada1c10b39bc092cc1700d04477bbf794b",
+ "inputs": {
+  "description": "Jev research manuscript, evidence, and reproducible paper package",
+  "icon_sha256": "eb910a294adfb45e75836ff24cfd28ee26b73851ec90512beb5a24ca63256401",
+  "language": "Python",
+  "license": "AGPL-3.0",
+  "override_sha256": null,
+  "owner": "Jev-Engineering",
+  "repo": "paper-package",
+  "topics": [
+   "complete-tech",
+   "jev",
+   "knowledge-graph",
+   "llm",
+   "python",
+   "reproducible-research",
+   "research"
+  ],
+  "type": "workspace",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 121738,
+   "chips": [
+    {
+     "box": [
+      520,
+      243.0,
+      96.1,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Python"
+    },
+    {
+     "box": [
+      628.1,
+      243.0,
+      136.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Manuscript"
+    },
+    {
+     "box": [
+      776.4,
+      243.0,
+      114.5,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Evidence"
+    }
+   ],
+   "fingerprint": "c38f571226b2e1ff1c82520fb86186ada1c10b39bc092cc1700d04477bbf794b",
+   "icon_source": "cli",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1375235429,
+   "scale": 2,
+   "sha256": "25d8322035564ae58eb37c689ef11e892889419bccaeb29817c3a1bea6e6bd3f"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
