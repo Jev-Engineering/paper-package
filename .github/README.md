@@ -1,3 +1,5 @@
+![Flat icon of a dark cyan open box holding two manuscript pages, with a golden seal on the front page and small violet accents](../docs/images/banner.png)
+
 <div align="center">
 
 # Jev research: evidence and reproduction
