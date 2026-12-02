@@ -39,26 +39,23 @@ class CorpusPlanningTests(unittest.TestCase):
     def test_deterministic_under_reordering(self):
         self.assertEqual(build_plan(self.rows, self.config), build_plan(list(reversed(self.rows)), self.config))
 
-    def test_nested_stages_and_additional_counts(self):
+    def test_nested_stages_keep_whole_groups_in_one_split(self):
         previous = set()
+        split_by_group = {}
         for stage in build_plan(self.rows, self.config)["stages"]:
-            ids = {row["paper_id"] for row in stage["assignments"]}
-            self.assertTrue(previous <= ids)
-            self.assertEqual(stage["additional_papers"], len(ids - previous))
+            assignments = stage["assignments"]
+            ids = {row["paper_id"] for row in assignments}
+            groups = {row["split_group"] for row in assignments}
+            with self.subTest(requested=stage["requested_papers"]):
+                self.assertGreaterEqual(ids, previous)
+                self.assertEqual(stage["additional_papers"], len(ids - previous))
+                self.assertEqual(stage["realized_papers"], len(ids))
+                self.assertEqual(len(assignments), len(ids))
+                expected_ids = {row["paper_id"] for row in self.rows if row["split_group"] in groups}
+                self.assertEqual(ids, expected_ids)
+                for row in assignments:
+                    self.assertEqual(split_by_group.setdefault(row["split_group"], row["split"]), row["split"])
             previous = ids
-
-    def test_entire_groups_selected_across_domains(self):
-        plan = build_plan(self.rows, self.config)
-        for stage in plan["stages"]:
-            ids = {row["paper_id"] for row in stage["assignments"]}
-            groups = {row["split_group"] for row in stage["assignments"]}
-            self.assertEqual(ids, {row["paper_id"] for row in self.rows if row["split_group"] in groups})
-
-    def test_group_has_one_split_across_all_stages(self):
-        seen = {}
-        for stage in build_plan(self.rows, self.config)["stages"]:
-            for row in stage["assignments"]:
-                self.assertEqual(seen.setdefault(row["split_group"], row["split"]), row["split"])
 
     def test_split_does_not_depend_on_corpus_order_or_size(self):
         for group in ("a", "b", "c"):
