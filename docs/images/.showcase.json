@@ -1,12 +1,51 @@
 {
- "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
- "fingerprint": "c38f571226b2e1ff1c82520fb86186ada1c10b39bc092cc1700d04477bbf794b",
+ "config_sha256": "2e037177d2e93c7b51a4f3230e5750a29284bde1dc2c6c7fcfaf88fb960e6ee7",
+ "evidence": {
+  "config_sha256": "2e037177d2e93c7b51a4f3230e5750a29284bde1dc2c6c7fcfaf88fb960e6ee7",
+  "inputs": {
+   "description": "Validate Jev empirical findings with a portable research manuscript and reproducible package.",
+   "icon_sha256": "20bfd3fb0bfcbe36703678df93f354b571f4284c09c708445927b507e0f7983e",
+   "language": "Python",
+   "license": "AGPL-3.0",
+   "override_sha256": "95c3bd94079fd5c74584a07968423e274caeb6aed9d5376bb8947c6ea75ef813",
+   "owner": "Jev-Engineering",
+   "repo": "paper-package",
+   "topics": [
+    "complete-tech",
+    "jev",
+    "knowledge-graph",
+    "llm",
+    "python",
+    "reproducible-research",
+    "research",
+    "workspace"
+   ],
+   "type": "workspace",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "d1ac1dddd4e3569ac766780d6e37ac4fc22b90bd8c07a530a07e2c0c3515e86a"
+   },
+   "docs/images/banner.png": {
+    "sha256": "e42d0860d977200e08dc167e72c4f2fa1eea3bc7f93a02bc2b7b2667e2a11efd"
+   },
+   "docs/images/card.svg": {
+    "sha256": "5100cd74b3fe2352c727d9c2265fe264b81d258e8dba4c00be8a938f11c12f56"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "7c013520550e5c06733292c563e0c667eeae5188ffca58d7689aa5a1f62a1462",
  "inputs": {
-  "description": "Jev research manuscript, evidence, and reproducible paper package",
-  "icon_sha256": "eb910a294adfb45e75836ff24cfd28ee26b73851ec90512beb5a24ca63256401",
+  "description": "Validate Jev empirical findings with a portable research manuscript and reproducible package.",
+  "icon_sha256": "20bfd3fb0bfcbe36703678df93f354b571f4284c09c708445927b507e0f7983e",
   "language": "Python",
   "license": "AGPL-3.0",
-  "override_sha256": null,
+  "override_sha256": "95c3bd94079fd5c74584a07968423e274caeb6aed9d5376bb8947c6ea75ef813",
   "owner": "Jev-Engineering",
   "repo": "paper-package",
   "topics": [
@@ -16,58 +55,86 @@
    "llm",
    "python",
    "reproducible-research",
-   "research"
+   "research",
+   "workspace"
   ],
   "type": "workspace",
   "visibility": "public"
  },
  "outputs": {
   "banner.png": {
-   "bytes": 121738,
+   "bytes": 97734,
    "chips": [
     {
      "box": [
       520,
       243.0,
-      96.1,
+      64.1,
       38
      ],
      "kind": "key",
-     "source": "cli",
+     "source": "override",
+     "text": "Jev"
+    },
+    {
+     "box": [
+      596.1,
+      243.0,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
      "text": "Python"
     },
     {
      "box": [
-      628.1,
+      704.2,
       243.0,
-      136.3,
+      115.5,
       38
      ],
      "kind": "attr",
-     "source": "cli",
-     "text": "Manuscript"
-    },
-    {
-     "box": [
-      776.4,
-      243.0,
-      114.5,
-      38
-     ],
-     "kind": "attr",
-     "source": "cli",
-     "text": "Evidence"
+     "source": "license",
+     "text": "AGPL-3.0"
     }
    ],
-   "fingerprint": "c38f571226b2e1ff1c82520fb86186ada1c10b39bc092cc1700d04477bbf794b",
-   "icon_source": "cli",
+   "fingerprint": "7c013520550e5c06733292c563e0c667eeae5188ffca58d7689aa5a1f62a1462",
+   "icon_source": "repo",
    "px": [
     2560,
     720
    ],
    "repository_id": 1375235429,
    "scale": 2,
-   "sha256": "25d8322035564ae58eb37c689ef11e892889419bccaeb29817c3a1bea6e6bd3f"
+   "sha256": "e42d0860d977200e08dc167e72c4f2fa1eea3bc7f93a02bc2b7b2667e2a11efd"
+  },
+  "card.svg": {
+   "bytes": 21239,
+   "fingerprint": "7c013520550e5c06733292c563e0c667eeae5188ffca58d7689aa5a1f62a1462",
+   "repository_id": 1375235429,
+   "sha256": "5100cd74b3fe2352c727d9c2265fe264b81d258e8dba4c00be8a938f11c12f56"
+  }
+ },
+ "provenance": {
+  "fingerprint": "7c013520550e5c06733292c563e0c667eeae5188ffca58d7689aa5a1f62a1462",
+  "first_run_at": "2026-12-15T11:09:53Z",
+  "last_changed_at": "2026-12-15T11:09:53Z",
+  "last_run_at": "2026-12-15T11:09:53Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "Jev-Engineering/paper-package",
+   "kind": "repo"
   }
  },
  "schema": 1,

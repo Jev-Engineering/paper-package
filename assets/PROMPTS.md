@@ -1,18 +1,32 @@
-# Showcase artwork provenance
+# Asset Provenance
 
-## `assets/icon.png`
-
-- README update and image prompt author: Claude Sonnet 5.5
-- Image generation: OpenClaw `image_generate` with `openai/gpt-image-2`
-- Generated: 2026-11-29
-- Source images: none
+## assets/icon.png
+- Date: 2026-12-15
+- Tool and model: Codex CLI 0.177.4 / not exposed
 - Seed: not supported
-- Post-processing: GitHub Showcase 1.0.0. SHA-256 `eb910a294adfb45e75836ff24cfd28ee26b73851ec90512beb5a24ca63256401`.
-
+- Reference images: none
+- Prompt:
 ```text
-Create one simple square icon, 1:1 aspect ratio, in a bold flat vector style. The background is one perfectly flat solid pale color #F8FAFC across the whole canvas, with no gradient, no vignette, no texture, no border, no frame and no shadow. The motif is an open-top box with no flaps, seen straight from the front and centered, holding two sheets of manuscript paper that rise out of it, symbolizing a packaged research manuscript. Use thick, high-contrast forms and keep every part of the drawing inside the central 68 percent of the canvas, leaving a wide empty margin of plain background on all four sides. Shapes: the box is a wide rounded rectangle filled solid dark cyan #0E7490, topped by a slightly wider, thick dark cyan rim bar. Two tall rounded-corner sheets stand behind the rim, filled with the same pale #F8FAFC as the background and traced with very thick dark cyan #0E7490 outlines, about 3 percent of the canvas width in stroke weight. The back sheet leans slightly to the left, and the front sheet is upright, centered and taller. The top right corner of the front sheet is folded over as a small violet #8B5CF6 triangle. Golden focal accent: one solid golden yellow #F5B700 circular seal with a thick dark cyan outline and a thin concentric dark cyan ring inside it, centered on the lower half of the front sheet just above the box rim, as the single brightest point of interest. A small blank violet #8B5CF6 rounded rectangle label sits in the middle of the box front. Color rule: dark cyan #0E7490 is the dominant color and covers at least three quarters of all colored, non-background pixels, mainly through the solid box body and the thick outlines. Golden yellow and violet are brighter accents used only for the small details named above. Flat solid fills only, no glow, no 3D effects. No text, no lettering, no numbers, no logos, no people, and no third-party content.
+NEON NIGHT REPO ICON · Jev-Engineering/paper-package
+
+Create one square 1024 × 1024 px image of a single repository glyph.
+Use a crisp, flat geometric technical silhouette inspired by TypeSafe AI's precision typed-decision engineering, with clean high-contrast vector strokes and one distinct solid accent spark.
+Keep the background one perfectly flat, untextured #1E1E1E dark charcoal fill with zero vignette, texture, gradient, drop shadow, bloom, or edge glow, and keep the entire glyph comfortably inside the central 688 × 688 px square.
+Size class TALL: spans close to the full 688 px height and is about 400 to 600 px wide.
+
+GLYPH: Sealed Manuscript Folio. A clean vertical rectangular document outline with a sharp chamfered top-right fold, three crisp horizontal text strokes, and a minimal bottom-right archival seal ring.
+SPARK PLACEMENT: One solid filled square spark centered cleanly inside the bottom-right seal ring.
+PALETTE: crisp bold uniform-width geometric outline strictly in TypeSafe Rose Pink #F386A1 (no muddy glow halos); one solid filled accent spark strictly in Crisp TypeSafe White #FEFEFE.
+The spark is the only filled shape and the only element in #FEFEFE; keep all outline strokes strictly in #F386A1 so the glyph and spark remain razor-sharp at 20 px and 48 px sizes. Zero cyan, zero teal, zero blue.
+
+No text, letters, numbers, words, logos, brand marks, TypeSafe AI double-cube mark, human figures, or third-party IP.
+
+Produce one image.
+Do not render the repository name or any lettering in the image.
+
+Fill the entire background with one perfectly flat #1E1E1E colour: no vignette, texture, gradient, shadow or glow in the background.
 ```
+- Images requested: 1 per invocation (4 candidate slots); selected: slot 1 (reason: first passing candidate in generation order; passed strict family-ink, >= 4.5:1 contrast, live-area, and OCR checks with crisp 48 px legibility)
+- Post-processing: showcase.py 1.0.0 (`content icon normalize --ground auto --strict --min-contrast 4.5` + `content icon check --strict --min-contrast 4.5 --ocr`); output sha256 `20bfd3fb0bfcbe36703678df93f354b571f4284c09c708445927b507e0f7983e`; size 143.6 KB
 
-## `docs/images/banner.png`
-
-GitHub Showcase 1.0.0 composed the finished image with local profile or repository typography. SHA-256 `25d8322035564ae58eb37c689ef11e892889419bccaeb29817c3a1bea6e6bd3f`.
+Codex session `01a27956-6da5-79f0-adf0-569b406df62e`; raw candidate `$CODEX_HOME/generated_images/01a27956-6da5-79f0-adf0-569b406df62e/exec-bd077fd0-d44c-4912-be99-f701fcbdd228.png` (copied to scratch before normalization).
