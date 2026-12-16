@@ -24,7 +24,7 @@ environment, commit SHA, and resulting verification report.
 
 Run each command from the repository root after installing the pinned requirements
 listed in that study's source or report. The historical workflow configurations at
-[the audited baseline](https://github.com/CompleteDotTech/paper-package/tree/ad4a103a2f6072b892823dc581098d5b9650c057/.github/workflows)
+[the audited baseline](https://github.com/Jev-Engineering/paper-package/tree/ad4a103a2f6072b892823dc581098d5b9650c057/.github/workflows)
 preserve exact dependency-installation, protocol-ancestry, report-generation,
 comparison, and artifact commands for every study.
 
