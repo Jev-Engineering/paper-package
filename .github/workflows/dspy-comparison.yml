@@ -29,17 +29,22 @@ jobs:
           python -B -m graph_synthesis.dspy_jev_optimizer.verify
           python -B -m graph_synthesis.verify
       - name: Pin resolved dependency record
+        env:
+          SEED: ${{ inputs.seed }}
+          RUNNER_TEMP_DIR: ${{ runner.temp }}
         run: |
-          mkdir -p '${{ runner.temp }}/comparison'
-          python -m pip freeze > '${{ runner.temp }}/comparison/environment-seed-${{ inputs.seed }}.txt'
+          mkdir -p "$RUNNER_TEMP_DIR/comparison"
+          python -m pip freeze > "$RUNNER_TEMP_DIR/comparison/environment-seed-$SEED.txt"
       - name: Live selected seed
         env:
+          SEED: ${{ inputs.seed }}
+          RUNNER_TEMP_DIR: ${{ runner.temp }}
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OMNIROUTE_DEEPSEEK_API_KEY }}
           DSPY_PROPOSER_MODEL: openai/ollamacloud/deepseek-v4.1-flash
           DSPY_PROPOSER_API_BASE: https://train.home.complete.tech:20128/v1
           LITELLM_LOCAL_MODEL_COST_MAP: 'True'
-        run: python -B -m graph_synthesis.dspy_benchmark.run --seed ${{ inputs.seed }} --iterations 8 --workers 4 --output '${{ runner.temp }}/comparison/seed-${{ inputs.seed }}'
+        run: python -B -m graph_synthesis.dspy_benchmark.run --seed "$SEED" --iterations 8 --workers 4 --output "$RUNNER_TEMP_DIR/comparison/seed-$SEED"
       - name: Report available evidence
         if: always()
         run: python -B -m graph_synthesis.dspy_benchmark.report --directory '${{ runner.temp }}/comparison'
